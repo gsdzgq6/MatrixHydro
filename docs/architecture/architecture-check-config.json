@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "description": "Matrix Hydro 五分区架构静态检查配置。新增 Fortran 源码目录、Module 外部依赖或 CMake Target 时，必须同步评审并更新本文件。",
+  "partitions": {
+    "foundation": {
+      "label": "基础与数值",
+      "check": true,
+      "depends_on": []
+    },
+    "domain_model": {
+      "label": "领域模型与契约",
+      "check": true,
+      "depends_on": ["foundation"]
+    },
+    "data": {
+      "label": "数据",
+      "check": true,
+      "depends_on": ["foundation", "domain_model"]
+    },
+    "physics": {
+      "label": "水动力物理模型",
+      "check": true,
+      "depends_on": ["foundation", "domain_model"]
+    },
+    "runtime": {
+      "label": "运行与集成",
+      "check": true,
+      "depends_on": ["foundation", "domain_model", "data", "physics"]
+    },
+    "facade": {
+      "label": "对外聚合入口",
+      "check": true,
+      "depends_on": ["runtime"]
+    },
+    "build_support": {
+      "label": "构建基础设施",
+      "check": false,
+      "depends_on": []
+    },
+    "test": {
+      "label": "测试目标",
+      "check": true,
+      "depends_on": ["foundation", "domain_model", "data", "physics", "runtime", "facade"]
+    }
+  },
+  "fortran": {
+    "scan_root": "src/fortran",
+    "partition_dirs": {
+      "src/fortran/core": "foundation",
+      "src/fortran/model": "domain_model",
+      "src/fortran/data": "data",
+      "src/fortran/potential_flow": "physics",
+      "src/fortran/physics": "physics",
+      "src/fortran/runtime": "runtime",
+      "src/fortran/hydro": "facade"
+    },
+    "excluded_dirs": ["build", ".git", "target", "dist"],
+    "source_suffixes": [".f90", ".f95", ".f03", ".f08", ".f18"],
+    "intrinsic_modules": [
+      "iso_fortran_env",
+      "iso_c_binding",
+      "ieee_arithmetic",
+      "ieee_exceptions",
+      "ieee_features"
+    ],
+    "external_modules": []
+  },
+  "cmake": {
+    "scan_files": ["CMakeLists.txt", "src/fortran", "tests"],
+    "target_partitions": {
+      "matrix_hydro_build_options": "build_support",
+      "matrix_hydro_core": "foundation",
+      "matrix_hydro_model": "domain_model",
+      "matrix_hydro_data": "data",
+      "matrix_hydro_potential_flow": "physics",
+      "matrix_hydro_physics": "physics",
+      "matrix_hydro_runtime": "runtime",
+      "matrix_hydro": "facade",
+      "test_compiler_smoke": "test",
+      "test_core_kinds": "test"
+    },
+    "required_targets": [
+      "matrix_hydro_build_options",
+      "matrix_hydro_core",
+      "matrix_hydro_model",
+      "matrix_hydro_data",
+      "matrix_hydro_potential_flow",
+      "matrix_hydro_physics",
+      "matrix_hydro_runtime",
+      "matrix_hydro"
+    ],
+    "external_targets": []
+  }
+}

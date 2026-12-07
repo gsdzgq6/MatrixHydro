@@ -1,0 +1,50 @@
+# Claude Code local settings
+.claude/settings.local.json
+
+# CMake and build outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+Makefile
+build.ninja
+.ninja_deps
+.ninja_log
+CMakeUserPresets.json
+
+# Fortran outputs
+*.mod
+*.smod
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.py[cod]
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Temporary and editor files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated reports (keep directory with .gitkeep; commit approved reports intentionally)
+reports/generated/*
+!reports/generated/.gitkeep

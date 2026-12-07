@@ -1,0 +1,75 @@
+{
+  "project": "Matrix Hydro",
+  "stage": "five-partition-cmake-architecture-and-static-dependency-checker-implemented-pending-windows-acceptance",
+  "environment": {
+    "os": "Windows",
+    "shell": "PowerShell",
+    "fortran_compiler": "GNU Fortran 16.1.0 (MSYS2 MINGW64)",
+    "cmake": "4.4.3",
+    "generator": "Ninja 1.13.2",
+    "version_control": "local Git",
+    "python": "Python 3.8 or newer"
+  },
+  "scope": {
+    "application": "floating offshore wind turbine platforms",
+    "v1_0": "six-DOF first-order potential-flow time-domain hydrodynamics",
+    "language_initial": "Fortran",
+    "language_later": "Rust",
+    "reference": "OpenFAST HydroDyn; exact release/tag/commit OPEN"
+  },
+  "provisional_baselines": {
+    "cmake_minimum": "3.24",
+    "fortran_standard": "2008"
+  },
+  "workflow": [
+    "research-openfast",
+    "define-module",
+    "design-verification",
+    "human-approval",
+    "implementation",
+    "verification",
+    "review",
+    "human-acceptance"
+  ],
+  "initial_pilot": "COORD-002",
+  "cmake_targets": {
+    "MatrixHydro::Core": "STATIC; Foundation; implemented foundational kind module",
+    "MatrixHydro::Model": "INTERFACE; Domain Model; no approved domain type source yet",
+    "MatrixHydro::Data": "INTERFACE; Data; depends on Model",
+    "MatrixHydro::PotentialFlow": "INTERFACE; Physics submodel; depends on Model and must not depend on Data",
+    "MatrixHydro::Physics": "INTERFACE; Physics aggregation target; depends on PotentialFlow",
+    "MatrixHydro::Runtime": "INTERFACE; Runtime; depends on Data, Physics and Model",
+    "MatrixHydro::Hydro": "INTERFACE; public aggregation target; depends on Runtime; not a sixth partition",
+    "MatrixHydro::BuildOptions": "INTERFACE; build infrastructure; not a production architecture partition"
+  },
+  "test_ids": [
+    "TOOLCHAIN-000-001-compiler-smoke",
+    "CORE-001-001-kind-widths",
+    "ARCH-001-001-architecture-dependency-compliance",
+    "ARCH-001-002-architecture-checker-self-tests"
+  ],
+  "architecture_partitions": [
+    "Foundation & Numerics",
+    "Domain Model & Contracts",
+    "Data",
+    "Physics",
+    "Runtime & Integration"
+  ],
+  "architecture_decisions": {
+    "ADR-0003": "confirmed",
+    "ADR-0004": "confirmed",
+    "ADR-0005": "pending-project-owner-review",
+    "ADR-0006": "pending-project-owner-review",
+    "ADR-0007": "implemented-pending-project-owner-acceptance",
+    "ADR-0008": "implemented-pending-windows-acceptance"
+  },
+  "version": "0.4.0",
+  "tooling": {
+    "architecture_checker": "scripts/check_architecture.py",
+    "windows_entrypoint": "scripts/Check-Architecture.ps1",
+    "configuration": "docs/architecture/architecture-check-config.json",
+    "python_minimum": "3.8",
+    "python_dependencies": "standard-library-only",
+    "ctest_integration": true
+  }
+}
